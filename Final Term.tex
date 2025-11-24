@@ -432,7 +432,7 @@ The architecture diagram illustrated in Fig. \ref{fig:systemarchitecture} repres
 \end{figure*}
 
 \subsection{Data Acquisition}
-The researchers collected a total number of 38,563 images from various sources that are publicly available. Composed of 22,749 raw and 15,814 augmented images, selection of images that were used in the study narrowed down to 18,277 images (consisting of 15,495 and 2,782 raw and augmented images, respectively). The composition of the multi-source dataset used in the study is summarised in Tables \ref{tab:datasetimagesummarypart1} and \ref{tab:datasetimagesummarypart2}.
+The researchers collected a total number of 38,563 images from various sources that are publicly available. Composed of 22,749 raw and 15,814 augmented images, selection of images that were used in the study narrowed down to 18,277 images (consisting of 15,495 and 2,782 raw and augmented images, respectively). The composition of the multi-source dataset used in the study is summarised in Tables \ref{tab:datasetimagesummarypart1} and \ref{tab:datasetimagesummarypart2}, and illustrated in Fig. \ref{fig:bargraphdataset}.
 
 \begin{table*}[htbp]
 	\centering
@@ -502,7 +502,7 @@ The researchers collected a total number of 38,563 images from various sources t
 	\begin{threeparttable}
 		\caption{\textbf{Composition of Multi-Source Dataset (Continuation)}}
 		\label{tab:datasetimagesummarypart2}
-		\renewcommand{\arraystretch}{0.5}
+		\renewcommand{\arraystretch}{1.25}
 		
 		\begin{tabularx}{\textwidth}{
 				>{\centering\arraybackslash}p{2.5cm}
@@ -555,6 +555,58 @@ The researchers collected a total number of 38,563 images from various sources t
 	\end{threeparttable}
 \end{table*}
 
+\begin{figure*}[htbp]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			ybar,
+			width=\textwidth,
+			height=11cm, 
+			enlarge x limits=0.05, 
+			ylabel={Number of Images},
+			xlabel={Condition / Disease},
+			symbolic x coords={
+				Healthy,Black Sigatoka,Fusarium Wilt,Cordana,
+				Pestalotiopsis,Moko Disease,Banana Skipper Damage,
+				Chewing Insect Damage,Insect Damage,Boron Deficiency,
+				Calcium Deficiency,Iron Deficiency,Magnesium Deficiency,
+				Manganese Deficiency,Potassium Deficiency,Sulphur Deficiency,
+				Zinc Deficiency
+			},
+			xtick=data,
+			xticklabel style={rotate=45, anchor=east, font=\small},
+			bar width=16pt,    
+			ymin=0,
+			]
+			
+			\addplot[
+			fill=green!65!black,
+			draw=green!80!black
+			] coordinates {
+				(Healthy,5152)
+				(Black Sigatoka,5767)
+				(Fusarium Wilt,980)
+				(Cordana,900)
+				(Pestalotiopsis,503)
+				(Moko Disease,495)
+				(Banana Skipper Damage,17)
+				(Chewing Insect Damage,53)
+				(Insect Damage,774)
+				(Boron Deficiency,173)
+				(Calcium Deficiency,790)
+				(Iron Deficiency,151)
+				(Magnesium Deficiency,270)
+				(Manganese Deficiency,24)
+				(Potassium Deficiency,372)
+				(Sulphur Deficiency,1158)
+				(Zinc Deficiency,698)
+			};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Expanded Dataset Distribution}a
+	\label{fig:bargraphdataset}
+\end{figure*}
+
 The final number of images used in the study is due to the fact that the researchers created a third class ("Others") to have the system a robust learning aside from dominant number of classes "Black Sigatoka" and "Healthy". 
 
 The "Others" class is intentionally heterogeneous and is used to represent a broad range of non–Black Sigatoka conditions. This provides diverse negative examples, which helps the classifier learn a more robust decision boundary between Black Sigatoka and non-Black Sigatoka leaves. The remainder of this paper will use these names "Healthy" for the healthy class of leaves, "BS" for Black Sigatoka class, and Others to refer to the heterogeneous class created.
@@ -590,7 +642,7 @@ Others (Combined 15 Classes) & 7,358 & 40.3\% \\
 \end{threeparttable}
 \end{table}
 
-However, it is evident that Table \ref{tab:distributionthreemajor} is an unbalanced dataset. To address this, a balanced dataset was created for model training, considering BS count, 5,767, as the target count for all major classes. The balanced version employed random undersampling of the majority Others class and applied data augmentation techniques to Healthy class to ensure equal representation across all three major categories. This approach resulted in each class containing exactly 5,767 images, totaling around 17,301 images in the balanced training set (see Table \ref{tab:distributionthreemajorbalanced}). The balanced distribution mitigates potential model bias toward overrepresented classes and improves generalization performance across all disease categories.
+However, it is evident that Table \ref{tab:distributionthreemajor} is an unbalanced dataset. To address this, a balanced dataset was created for model training, considering BS count, 5,767, as the target count for all major classes. The balanced version employed random undersampling of the majority Others class and applied data augmentation techniques to Healthy class to ensure equal representation across all three major categories. This approach resulted in each class containing exactly 5,767 images, totaling around 17,301 images in the balanced training set (see Table \ref{tab:distributionthreemajorbalanced}). The balanced distribution mitigates potential model bias toward overrepresented classes and improves generalization performance across all disease categories. Fig. \ref{fig:dataset_balance_comparison} shows the comparison between the balanced and unbalanced dataset.
 
 \begin{table}[htbp]
 \centering
@@ -621,7 +673,7 @@ Others (Combined 15 Classes) & 5,767 & ~33.3\% \\
 \end{threeparttable}
 \end{table}
 
-The main contributor of the compiled dataset is the Nelson Mandela African Institute of Science and Technology, which provided a dataset of images captured from the Harvard Dataverse \cite{mduma2022dataset}. This dataset contains high-quality images of banana leaves affected by various diseases, such as BS and Fusarium Wilt, contributing significantly to the study of banana plant health. Another major contributor is the Medhi and Deb dataset \cite{medhi2022dataset}, which includes images captured using a Mendeley platform. It focuses on diseases like Fusarium Wilt and BS, and potassium deficiencies. Additionally, Das et al. \cite{das2025dataset} contributed dataset which covers a broad spectrum of banana leaf diseases, including healthy leaves. The Images of Nutrient Deficient Banana Plant Leaves dataset by Sunitha et al. \cite{sunitha2025dataset} includes data on nutrient deficiencies like zinc, iron, and calcium, crucial for understanding plant nutrition and its impact on banana crops. These datasets, as summarized in the Table \ref{tab:datasetreferences}, provide key references for training models to detect BS vs. Healthy vs. Non-BS diseases.
+The main contributor of the compiled dataset is the Nelson Mandela African Institute of Science and Technology, which provided a dataset of images captured from the Harvard Dataverse \cite{mduma2022dataset}. This dataset contains high-quality images of banana leaves affected by various diseases, such as BS and Fusarium Wilt, contributing significantly to the study of banana plant health. Another major contributor is the Medhi and Deb dataset \cite{medhi2022dataset}, which includes images captured using a Mendeley platform. It focuses on diseases like Fusarium Wilt and BS, and potassium deficiencies. Additionally, Das et al. \cite{das2025dataset} contributed dataset which covers a broad spectrum of banana leaf diseases, including healthy leaves. The Images of Nutrient Deficient Banana Plant Leaves dataset by Sunitha et al. \cite{sunitha2025dataset} includes data on nutrient deficiencies like zinc, iron, and calcium, crucial for understanding plant nutrition and its impact on banana crops. These datasets, as summarized in the Table \ref{tab:datasetreferences}, provide key references for training models to detect BS vs. Healthy vs. Non-BS diseases. Fig. \ref{fig:all_classes} shows images representing each class in the dataset used in the study.
 
 \begin{table*}[htbp]
 	\centering
@@ -725,6 +777,99 @@ The main contributor of the compiled dataset is the Nelson Mandela African Insti
 	\end{threeparttable}
 \end{table*}
 
+\begin{table*}[htbp]
+	\centering
+	\caption{Dataset Class Coverage}
+	\label{tab:dataset-coverage}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabularx}{\textwidth}{
+			>{\raggedright\arraybackslash}p{4cm}
+			>{\centering\arraybackslash}p{1.8cm}
+			>{\centering\arraybackslash}p{1.8cm}
+			>{\centering\arraybackslash}p{1.8cm}
+			>{\centering\arraybackslash}p{1.8cm}
+			>{\centering\arraybackslash}p{1.8cm}
+			>{\centering\arraybackslash}X}
+		\toprule
+		\textbf{Disease / Condition} &
+		\textbf{Medhi \& Deb (2022) \cite{medhi2022dataset}} &
+		\textbf{Arman (2023) \cite{arman2023dataset}} &
+		\textbf{Das, et al. (2025) \cite{das2025dataset}} &
+		\textbf{Kapadnis (2023) \cite{kapadnis2023dataset}} &
+		\textbf{Mduma, et al. (2022) \cite{mduma2022dataset}} &
+		\textbf{Sunitha, et al.(2023/2025) \cite{sunitha2025dataset}} \\
+		\midrule
+		Healthy                        & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\ 
+		Black Sigatoka                 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\ 
+		Cordana                        &            & \checkmark & \checkmark &             &             & \checkmark \\ 
+		Pestalotiopsis                 &            & \checkmark & \checkmark &             &             & \checkmark \\ 
+		Moko Disease                   &            & \checkmark & \checkmark &             &             & \checkmark \\ 
+		Fusarium Wilt                  &            &             &             &             & \checkmark & \checkmark \\ 
+		Banana Skipper Damage          &            &             &             & \checkmark &             & \checkmark \\ 
+		Chewing Insect Damage          &            &             &             &             &             & \checkmark \\ 
+		Insect Pest                    &            &             &             &             &             & \checkmark \\ 
+		Boron Deficiency               &            &             &             &             &             & \checkmark \\ 
+		Calcium Deficiency             &            &             &             &             &             & \checkmark \\ 
+		Iron Deficiency                &            &             &             &             &             & \checkmark \\ 
+		Magnesium Deficiency           &            &             &             &             &             & \checkmark \\ 
+		Manganese Deficiency           &            &             &             &             &             & \checkmark \\ 
+		Potassium Deficiency           &            &             &             &             &             & \checkmark \\ 
+		Sulphur Deficiency             &            &             &             &             &             & \checkmark \\ 
+		Zinc Deficiency                &            &             &             &             &             & \checkmark \\ 
+		\bottomrule
+	\end{tabularx}
+	
+	\vspace{4pt}
+	\small
+	\textit{Note. A checkmark (\checkmark) indicates that the corresponding dataset includes images for the specified disease or condition. This dataset (Sunitha, et al.) provides comprehensive coverage of 16 distinct classes, including 8 specific nutrient deficiencies not covered by other datasets.}
+\end{table*}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=8cm,
+			height=6cm,
+			ybar,
+			bar width=15pt,
+			enlargelimits=0.15,
+			legend style={
+				at={(0.5,-0.2)},
+				anchor=north,
+				legend columns=2,
+				cells={anchor=west},
+				draw=none
+			},
+			ylabel={Number of Images},
+			symbolic x coords={Healthy, Black Sigatoka, Others},
+			xtick=data,
+			nodes near coords,
+			nodes near coords align={above},
+			every node near coord/.style={font=\small, color=black},
+			ymajorgrids=true,
+			grid style=dashed,
+			]
+			
+			% Unbalanced dataset bars
+			\addplot[fill=red!60, pattern=north west lines, pattern color=red!80] coordinates {
+				(Healthy, 5152)
+				(Black Sigatoka, 5767)
+				(Others, 7358)
+			};
+			% Balanced dataset bars
+			\addplot[fill=blue!60, pattern=crosshatch dots, pattern color=blue!80] coordinates {
+				(Healthy, 5767)
+				(Black Sigatoka, 5767)
+				(Others, 5767)
+			};
+			
+			\legend{Unbalanced Dataset, Balanced Dataset}
+			
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Comparison of class distribution between unbalanced and balanced datasets.}
+	\label{fig:dataset_balance_comparison}
+\end{figure}
 
 \begin{figure*}[htbp]
     \centering
@@ -844,156 +989,7 @@ The main contributor of the compiled dataset is the Nelson Mandela African Insti
     \label{fig:all_classes}
 \end{figure*}
 
-%add also dataset pictures sa others classes
-
-%add pictures sa balanced dataset split katong 3 figures
-
-\begin{figure*}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    width=\textwidth,
-    height=11cm, 
-    enlarge x limits=0.05, 
-    ylabel={Number of Images},
-    xlabel={Condition / Disease},
-    symbolic x coords={
-        Healthy,Black Sigatoka,Fusarium Wilt,Cordana,
-        Pestalotiopsis,Moko Disease,Banana Skipper Damage,
-        Chewing Insect Damage,Insect Damage,Boron Deficiency,
-        Calcium Deficiency,Iron Deficiency,Magnesium Deficiency,
-        Manganese Deficiency,Potassium Deficiency,Sulphur Deficiency,
-        Zinc Deficiency
-    },
-    xtick=data,
-    xticklabel style={rotate=45, anchor=east, font=\small},
-    bar width=16pt,    
-    ymin=0,
-]
-
-\addplot[
-    fill=green!65!black,
-    draw=green!80!black
-] coordinates {
-    (Healthy,5152)
-    (Black Sigatoka,5767)
-    (Fusarium Wilt,980)
-    (Cordana,900)
-    (Pestalotiopsis,503)
-    (Moko Disease,495)
-    (Banana Skipper Damage,17)
-    (Chewing Insect Damage,53)
-    (Insect Damage,774)
-    (Boron Deficiency,173)
-    (Calcium Deficiency,790)
-    (Iron Deficiency,151)
-    (Magnesium Deficiency,270)
-    (Manganese Deficiency,24)
-    (Potassium Deficiency,372)
-    (Sulphur Deficiency,1158)
-    (Zinc Deficiency,698)
-};
-\end{axis}
-\end{tikzpicture}
-\caption{Expanded Dataset Distribution}
-\end{figure*}
-
-\begin{figure*}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    width=0.6\textwidth,
-    height=8cm,
-    ybar,
-    bar width=15pt,
-    enlargelimits=0.15,
-    legend style={
-        at={(0.5,-0.2)},
-        anchor=north,
-        legend columns=2,
-        cells={anchor=west},
-        draw=none
-    },
-    ylabel={Number of Images},
-    symbolic x coords={Healthy, Black Sigatoka, Others},
-    xtick=data,
-    nodes near coords,
-    nodes near coords align={above},
-    every node near coord/.style={font=\small, color=black},
-    ymajorgrids=true,
-    grid style=dashed,
-]
-
-% Unbalanced dataset bars
-\addplot[fill=red!60, pattern=north west lines, pattern color=red!80] coordinates {
-    (Healthy, 5152)
-    (Black Sigatoka, 5767)
-    (Others, 7358)
-};
-% Balanced dataset bars
-\addplot[fill=blue!60, pattern=crosshatch dots, pattern color=blue!80] coordinates {
-    (Healthy, 5767)
-    (Black Sigatoka, 5767)
-    (Others, 5767)
-};
-
-\legend{Unbalanced Dataset, Balanced Dataset}
-
-\end{axis}
-\end{tikzpicture}
-\caption{Comparison of class distribution between unbalanced and balanced datasets.}
-\label{fig:dataset_balance_comparison}
-\end{figure*}
-
-% ============================================
-% TABLE — Dataset Class Coverage Table (Thesis Version, Checkmarks Only)
-% ===========================================
-
-\begin{table*}[htbp]
-\centering
-\caption{Dataset Class Coverage}
-\label{tab:dataset-coverage}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{
-    >{\raggedright\arraybackslash}p{4cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    >{\centering\arraybackslash}X}
-\toprule
-\textbf{Disease / Condition} &
-\textbf{Medhi \& Deb (2022) \cite{medhi2022dataset}} &
-\textbf{Arman (2023) \cite{arman2023dataset}} &
-\textbf{Das, et al. (2025) \cite{das2025dataset}} &
-\textbf{Kapadnis (2023) \cite{kapadnis2023dataset}} &
-\textbf{Mduma, et al. (2022) \cite{mduma2022dataset}} &
-\textbf{Sunitha, et al.(2023/2025) \cite{sunitha2025dataset}} \\
-\midrule
-Healthy                        & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  \\ 
-Black Sigatoka                 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark &  \\ 
-Yellow Sigatoka                & \checkmark & \checkmark & \checkmark & \checkmark &             &  \\ 
-Cordana              &            & \checkmark & \checkmark &             &             &  \\ 
-Pestalotiopsis                 &            & \checkmark & \checkmark &             &             &  \\ 
-Moko Disease                   &            & \checkmark & \checkmark &             &             &  \\ 
-Fusarium Wilt (Panama)         &            &             &             &             & \checkmark &  \\ 
-Xanthomonas Wilt (BXW)         &            &             &             &             & \checkmark &  \\ 
-Banana Skipper Damage          &            &             &             & \checkmark &             &  \\ 
-Chewing Insect Damage          &            &             &             &             &             &  \\ 
-Banana Deficiency (General)    &            &             &             &             &             & \checkmark \\ 
-Nutrient Deficiencies (Specific) &          &             &             &             &             & \checkmark \\ 
-\bottomrule
-\end{tabularx}
-
-\vspace{4pt}
-\small
-\textit{Note. A checkmark (\checkmark) indicates that the corresponding dataset includes images for the specified disease or condition.}
-\end{table*}
-
-
-\subsection{Data Inspection and Analysis}
+\subsection{Preprocessing}
 The initial phase focused on thoroughly examining the raw dataset to understand its overall structure, quality, and distribution. All image folders were scanned to determine how many files existed under each category and whether the dataset adhered to expected directory and naming conventions. This allowed identification of missing, mislabeled, or irregular data early in the pipeline. Class distributions were analyzed to detect imbalance, while visual inspection of sample images enabled identification of potential issues such as improper lighting, blur, shadows, and leaf deformation. Dataset size analysis helped determine the volume of data available for each class and guided subsequent steps such as augmentation and balancing.
 
 
