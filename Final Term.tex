@@ -24,6 +24,7 @@
 \usepackage{array}
 \usepackage{hyperref}
 \usepackage{pgf-pie}
+\usetikzlibrary{patterns}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
@@ -424,124 +425,124 @@ The architecture diagram illustrated in Fig. \ref{fig:systemarchitecture} repres
 The researchers collected a total number of 38,563 images from various sources that are publicly available. Composed of 22,749 raw and 15,814 augmented images, selection of images that were used in the study narrowed down to 18,277 images (consisting of 15,495 and 2,782 raw and augmented images, respectively). The composition of the multi-source dataset used in the study is summarised in Tables \ref{tab:datasetimagesummarypart1} and \ref{tab:datasetimagesummarypart2}.
 
 \begin{table*}[htbp]
-\centering
-\begin{threeparttable}
-\caption{\textbf{Composition of Multi-Source Dataset}}
-\label{tab:datasetimagesummarypart1}
-\renewcommand{\arraystretch}{1}
-
-\begin{tabularx}{\textwidth}{
-    >{\raggedright\arraybackslash}p{3cm}
-    >{\centering\arraybackslash}p{1.2cm}
-    >{\centering\arraybackslash}p{1.2cm}
-    >{\centering\arraybackslash}p{1.2cm}
-    >{\centering\arraybackslash}p{1.2cm}
-    >{\centering\arraybackslash}p{1.4cm}
-    >{\centering\arraybackslash}p{1.4cm}
-    >{\centering\arraybackslash}p{1.4cm}
-    >{\centering\arraybackslash}p{1.4cm}
-    >{\centering\arraybackslash}X
-}
-\toprule
-\textbf{Disease / Condition} &
-\multicolumn{2}{c}{\textbf{Mduma, et al. (2022) \cite{mduma2022dataset}}} &
-\multicolumn{2}{c}{\textbf{Medhi \& Deb (2022) \cite{medhi2022dataset}}} &
-\multicolumn{2}{c}{\textbf{Arman (2023) \cite{arman2023dataset}}} &
-\multicolumn{2}{c}{\textbf{Das, et al. (2025) \cite{das2025dataset}}} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \\
-\midrule
-
-Black Sigatoka        & \centering 5,767 raw & \centering 5,767 raw & \centering 474 raw & \centering 0 & \centering 473 raw, 400 aug. & \centering 0 & \centering \ding{55} & \centering \ding{55} & \\
-Healthy               & \centering 5,628 raw & \centering 5,152 raw & \centering \ding{55} & \centering \ding{55} & \centering 129 raw, 400 aug. & \centering 0 & \centering 1,057 raw, 1,057 aug. & \centering 0 & \\
-Banana Skipper Damage & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 17 raw, 1,057 aug.  & \centering 17 raw & \\
-Boron Deficiency      & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Calcium Deficiency    & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Chewing Insect Damage & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 53 raw, 1,057 aug. & \centering 53 raw & \\
-Cordana               & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 900 raw, 400 aug. & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Fusarium Wilt         & \centering 4,697 raw & \centering 980 raw & \centering 102 raw & \centering 0 & \centering \ding{55} & \centering \ding{55} & \centering 54 raw, 1,057 aug. & \centering 0 & \\
-Insect Pest           & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Iron Deficiency       & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Magnesium Deficiency  & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Manganese Deficiency  & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Moko                  & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Pestalotiopsis        & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 173 raw, 400 aug. & \centering 173 raw, 330 aug. & \centering \ding{55} & \centering \ding{55} & \\
-Potassium Deficiency  & \centering \ding{55} & \centering \ding{55} & \centering 1,530 raw & \centering 372 raw & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Sulphur Deficiency    & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-Zinc Deficiency       & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \\
-
-\midrule
-\textbf{Total Images} & \centering 16,092 raw & \centering 11,899 raw & \centering 2,160 raw & \centering 372 raw & \centering 1,675 raw, 1,600 aug. & \centering 173 raw, 330 aug. & \centering 1,181 raw, 4,228 aug. & \centering 70 raw & \\
-\bottomrule
-\end{tabularx}
-
-\begin{tablenotes}
-\footnotesize
-\textit{\ding{55} – Class not available in the dataset source.
-Avail. – Available images in the source dataset.
-Used – Actual count used in the study.
-aug. – Augmentation of raw images.}
-\end{tablenotes}
-
-\end{threeparttable}
+	\centering
+	\begin{threeparttable}
+		\caption{\textbf{Composition of Multi-Source Dataset}}
+		\label{tab:datasetimagesummarypart1}
+		\renewcommand{\arraystretch}{1}
+		
+		\begin{tabularx}{\textwidth}{
+				>{\raggedright\arraybackslash}p{3cm}
+				>{\centering\arraybackslash}p{1.2cm}
+				>{\centering\arraybackslash}p{1.2cm}
+				>{\centering\arraybackslash}p{1.2cm}
+				>{\centering\arraybackslash}p{1.2cm}
+				>{\centering\arraybackslash}p{1.4cm}
+				>{\centering\arraybackslash}p{1.4cm}
+				>{\centering\arraybackslash}p{1.4cm}
+				>{\centering\arraybackslash}p{1.4cm}
+				% REMOVED the extra X column here
+			}
+			\toprule
+			\textbf{Disease / Condition} &
+			\multicolumn{2}{c}{\textbf{Mduma, et al. (2022) \cite{mduma2022dataset}}} &
+			\multicolumn{2}{c}{\textbf{Medhi \& Deb (2022) \cite{medhi2022dataset}}} &
+			\multicolumn{2}{c}{\textbf{Arman (2023) \cite{arman2023dataset}}} &
+			\multicolumn{2}{c}{\textbf{Das, et al. (2025) \cite{das2025dataset}}} \\
+			\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+			& \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used}  \\
+			\midrule
+			
+			Black Sigatoka        & 5,767 raw & 5,767 raw & 474 raw & 0 & 473 raw, 400 aug. & 0 & \ding{55} & \ding{55}  \\
+			Healthy               & 5,628 raw & 5,152 raw & \ding{55} & \ding{55} & 129 raw, 400 aug. & 0 & 1,057 raw, 1,057 aug. & 0  \\
+			Banana Skipper Damage & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & 17 raw, 1,057 aug.  & 17 raw  \\
+			Boron Deficiency      & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Calcium Deficiency    & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Chewing Insect Damage & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & 53 raw, 1,057 aug. & 53 raw  \\
+			Cordana               & \ding{55} & \ding{55} & \ding{55} & \ding{55} & 900 raw, 400 aug. & \ding{55} & \ding{55} & \ding{55}  \\
+			Fusarium Wilt         & 4,697 raw & 980 raw & 102 raw & 0 & \ding{55} & \ding{55} & 54 raw, 1,057 aug. & 0  \\
+			Insect Pest           & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Iron Deficiency       & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Magnesium Deficiency  & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Manganese Deficiency  & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Moko                  & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Pestalotiopsis        & \ding{55} & \ding{55} & \ding{55} & \ding{55} & 173 raw, 400 aug. & 173 raw, 330 aug. & \ding{55} & \ding{55}  \\
+			Potassium Deficiency  & \ding{55} & \ding{55} & 1,530 raw & 372 raw & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Sulphur Deficiency    & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			Zinc Deficiency       & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55}  \\
+			
+			\midrule
+			\textbf{Total Images} & 16,092 raw & 11,899 raw & 2,160 raw & 372 raw & 1,675 raw, 1,600 aug. & 173 raw, 330 aug. & 1,181 raw, 4,228 aug. & 70 raw  \\
+			\bottomrule
+		\end{tabularx}
+		
+		\begin{tablenotes}
+			\footnotesize
+			\item \textit{\ding{55} – Class not available in the dataset source.
+				Avail. – Available images in the source dataset.
+				Used – Actual count used in the study.
+				aug. – Augmentation of raw images.}
+		\end{tablenotes}
+		
+	\end{threeparttable}
 \end{table*}
 
 \begin{table*}[htbp]
-\centering
-\begin{threeparttable}
-\caption{\textbf{Composition of Multi-Source Dataset (Continuation)}}
-\label{tab:datasetimagesummarypart2}
-\renewcommand{\arraystretch}{0.5}
-
-\begin{tabularx}{\textwidth}{
-    >{\centering\arraybackslash}p{2.5cm}
-    >{\centering\arraybackslash}p{2cm}
-    >{\centering\arraybackslash}p{2.5cm}
-    >{\centering\arraybackslash}p{2.5cm}
-    >{\centering\arraybackslash}p{3cm}
-    >{\centering\arraybackslash}p{3cm}
-}
-\toprule
-\multicolumn{2}{c}{\textbf{Kapadnis (2023) \cite{kapadnis2023dataset}}} &
-\multicolumn{2}{c}{\textbf{Sunitha, et al. (2023/2025) \cite{sunitha2025dataset}}} &
-\multicolumn{2}{c}{\textbf{Total}} \\
-\cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6}
-\textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \\
-\midrule
-
-\centering 67 raw, 469 aug. & \centering 0 & \centering \ding{55} & \centering 0 & \centering 6,781 raw, 869 aug. & \centering 5,767 raw & \\
-\centering 86 raw, 602 aug. & \centering 0 & \centering 950 raw, 950 aug. & \centering 0 & \centering 7,850 raw, 3,009 aug. & \centering 5,152 raw & \\
-\centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 17 raw, 1,057 aug. & \centering 17 raw & \\
-\centering \ding{55} & \centering \ding{55} & \centering 100 raw, 800 aug. & \centering 100 raw, 73 aug. & \centering 100 raw, 800 aug. & \centering 100 raw, 73 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 440 raw, 880 aug. & \centering 440 raw, 350 aug. & \centering 440 raw, 880 aug & \centering 440 raw, 350 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 53 raw, 1,057 aug. & \centering 53 raw & \\
-\centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 900 raw, 400 aug. & \centering 900 raw & \\
-\centering 41 raw, 287 aug. & \centering 0 & \centering \ding{55} & \centering \ding{55} & \centering 4,894 raw, 1,344 aug. & \centering 980 raw & \\
-\centering 86 raw, 688 aug. & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 86 raw, 688 aug. & \centering 86 raw, 688 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 86 raw, 860 aug. & \centering 86 raw, 65 aug. & \centering 86 raw, 860 aug. & \centering 86 raw, 65 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 160 raw, 800 aug. & \centering 160 raw, 110 aug. & \centering 160 raw, 800 aug. & \centering 160 raw, 110 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 24 raw, 840 aug. & \centering 24 raw & \centering 24 raw, 840 aug. & \centering 24 raw & \\
-\centering 55 raw, 440 aug. & \centering 55 raw, 440 aug. & \centering \ding{55} & \centering \ding{55} & \centering 55 raw, 440 aug. & \centering 55 raw, 440 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering \ding{55} & \centering 173 raw, 400 aug. & \centering 173 raw, 330 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 210 raw, 840 aug. & \centering 0 & \centering 1,740 raw, 840 aug. & \centering 372 raw & \\
-\centering \ding{55} & \centering \ding{55} & \centering 730 raw, 730 aug. & \centering 730 raw, 428 aug. & \centering 730 raw, 730 aug. & \centering 730 raw, 428 aug. & \\
-\centering \ding{55} & \centering \ding{55} & \centering 400 raw, 800 aug. & \centering 400 raw, 298 aug. & \centering 400 raw, 800 aug. & \centering 400 raw, 298 aug. & \\
-
-\midrule
-\centering 335 raw, 2,486 aug. & \centering 55 raw, 440 aug. & \centering 3,100 raw, 6,660 aug. & \centering 1,940 raw, 1,324 aug. & \centering \textbf{22,749 raw, 15,814 aug.} & \centering \textbf{15,495 raw, 2,782 aug.} & \\
-\bottomrule
-\end{tabularx}
-
-\begin{tablenotes}
-\footnotesize
-\textit{\ding{55} – Class not available in the dataset source.
-Avail. – Available images in the source dataset.
-Used – Actual count used in the study.
-Total Used – Total count used in the study.
-aug. – Augmentation of raw images.}
-\end{tablenotes}
-
-\end{threeparttable}
+	\centering
+	\begin{threeparttable}
+		\caption{\textbf{Composition of Multi-Source Dataset (Continuation)}}
+		\label{tab:datasetimagesummarypart2}
+		\renewcommand{\arraystretch}{0.5}
+		
+		\begin{tabularx}{\textwidth}{
+				>{\centering\arraybackslash}p{2.5cm}
+				>{\centering\arraybackslash}p{2cm}
+				>{\centering\arraybackslash}p{2.5cm}
+				>{\centering\arraybackslash}p{2.5cm}
+				>{\centering\arraybackslash}p{3cm}
+				>{\centering\arraybackslash}p{3cm}
+			}
+			\toprule
+			\multicolumn{2}{c}{\textbf{Kapadnis (2023) \cite{kapadnis2023dataset}}} &
+			\multicolumn{2}{c}{\textbf{Sunitha, et al. (2023/2025) \cite{sunitha2025dataset}}} &
+			\multicolumn{2}{c}{\textbf{Total}} \\
+			\cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+			\textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used} & \textbf{Avail.} & \textbf{Used}  \\
+			\midrule
+			
+			67 raw, 469 aug. & 0 & \ding{55} & 0 & 6,781 raw, 869 aug. & 5,767 raw  \\
+			86 raw, 602 aug. & 0 & 950 raw, 950 aug. & 0 & 7,850 raw, 3,009 aug. & 5,152 raw  \\
+			\ding{55} & \ding{55} & \ding{55} & \ding{55} & 17 raw, 1,057 aug. & 17 raw  \\
+			\ding{55} & \ding{55} & 100 raw, 800 aug. & 100 raw, 73 aug. & 100 raw, 800 aug. & 100 raw, 73 aug.  \\
+			\ding{55} & \ding{55} & 440 raw, 880 aug. & 440 raw, 350 aug. & 440 raw, 880 aug & 440 raw, 350 aug.  \\
+			\ding{55} & \ding{55} & \ding{55} & \ding{55} & 53 raw, 1,057 aug. & 53 raw  \\
+			\ding{55} & \ding{55} & \ding{55} & \ding{55} & 900 raw, 400 aug. & 900 raw  \\
+			41 raw, 287 aug. & 0 & \ding{55} & \ding{55} & 4,894 raw, 1,344 aug. & 980 raw  \\
+			86 raw, 688 aug. & \ding{55} & \ding{55} & \ding{55} & 86 raw, 688 aug. & 86 raw, 688 aug.  \\
+			\ding{55} & \ding{55} & 86 raw, 860 aug. & 86 raw, 65 aug. & 86 raw, 860 aug. & 86 raw, 65 aug.  \\
+			\ding{55} & \ding{55} & 160 raw, 800 aug. & 160 raw, 110 aug. & 160 raw, 800 aug. & 160 raw, 110 aug.  \\
+			\ding{55} & \ding{55} & 24 raw, 840 aug. & 24 raw & 24 raw, 840 aug. & 24 raw  \\
+			55 raw, 440 aug. & 55 raw, 440 aug. & \ding{55} & \ding{55} & 55 raw, 440 aug. & 55 raw, 440 aug.  \\
+			\ding{55} & \ding{55} & \ding{55} & \ding{55} & 173 raw, 400 aug. & 173 raw, 330 aug.  \\
+			\ding{55} & \ding{55} & 210 raw, 840 aug. & 0 & 1,740 raw, 840 aug. & 372 raw  \\
+			\ding{55} & \ding{55} & 730 raw, 730 aug. & 730 raw, 428 aug. & 730 raw, 730 aug. & 730 raw, 428 aug.  \\
+			\ding{55} & \ding{55} & 400 raw, 800 aug. & 400 raw, 298 aug. & 400 raw, 800 aug. & 400 raw, 298 aug.  \\
+			
+			\midrule
+			335 raw, 2,486 aug. & 55 raw, 440 aug. & 3,100 raw, 6,660 aug. & 1,940 raw, 1,324 aug. & \textbf{22,749 raw, 15,814 aug.} & \textbf{15,495 raw, 2,782 aug.}  \\
+			\bottomrule
+		\end{tabularx}
+		
+		\begin{tablenotes}
+			\footnotesize
+			\item \textit{\ding{55} – Class not available in the dataset source.
+				Avail. – Available images in the source dataset.
+				Used – Actual count used in the study.
+				Total Used – Total count used in the study.
+				aug. – Augmentation of raw images.}
+		\end{tablenotes}
+		
+	\end{threeparttable}
 \end{table*}
 
 The final number of images used in the study is due to the fact that the researchers created a third class ("Others") to have the system a robust learning aside from dominant number of classes "Black Sigatoka" and "Healthy". 
@@ -709,7 +710,7 @@ Healthy and Nutrient Deficiencies (Boron, Calcium, Iron, Potassium, Manganese, M
 
 \begin{tablenotes}
 \footnotesize
-\textit{aug. – Augmentation of raw images.}
+\item \textit{aug. – Augmentation of raw images.}
 \end{tablenotes}
 
 \end{threeparttable}
@@ -983,23 +984,23 @@ Nutrient Deficiencies (Specific) &          &             &             &       
 \end{table*}
 
 
-\subsection{Data Inspection and Analysis}\\
+\subsection{Data Inspection and Analysis}
 The initial phase focused on thoroughly examining the raw dataset to understand its overall structure, quality, and distribution. All image folders were scanned to determine how many files existed under each category and whether the dataset adhered to expected directory and naming conventions. This allowed identification of missing, mislabeled, or irregular data early in the pipeline. Class distributions were analyzed to detect imbalance, while visual inspection of sample images enabled identification of potential issues such as improper lighting, blur, shadows, and leaf deformation. Dataset size analysis helped determine the volume of data available for each class and guided subsequent steps such as augmentation and balancing.
 
 
-\subsubsection{Dataset Structure Analysis}\\
+\subsubsection{Dataset Structure Analysis}
 The dataset structure analysis involved programmatically scanning all directories to confirm that images were correctly grouped into their respective class folders. This step verified the presence of three main categories—Healthy, Black Sigatoka, and Others—and ensured that each directory contained only image files. Structural analysis prevented downstream errors by identifying misplaced files, inconsistent naming patterns, or empty folders that could disrupt preprocessing. The process also included validating image extensions and counting files per class to ensure accurate dataset representation. This ensures that the dataset’s organizational integrity supports reproducible preprocessing and classification workflows.
 
 
-\subsubsection{Dataset Distribution Visualization}\\
+\subsubsection{Dataset Distribution Visualization}
 Dataset distribution visualization involved generating class-count plots to assess how many images belonged to each category. Visualizing the distribution allowed immediate identification of class imbalance, which is critical because imbalanced datasets can significantly bias machine-learning models. Class frequencies were analyzed mathematically using simple count functions, expressed as 
 $n_c = |D_c|$ where $n_c$ is the number of images in class $c$. These counts were plotted as bar graphs to highlight disproportionate class representation. The visualization guided later augmentation strategies to ensure statistical fairness during training.
 
-\subsubsection{Manual Sample Inspection}\\
+\subsubsection{Manual Sample Inspection}
 Manual sample inspection involved visually reviewing randomly selected images from each class to assess their quality and suitability for training. This inspection step allowed identification of issues such as blur, excessive noise, occlusion, and poor lighting that automated validation might overlook. It also helped confirm whether images were correctly labeled, as mislabeling can significantly degrade model performance. Manual inspection also validated leaf visibility, color distribution, and disease appearance across samples, ensuring consistency for feature extraction. This step served as a qualitative verification before applying automated preprocessing and cleaning.
 
 
-\subsubsection{Dataset Size Analysis}\\
+\subsubsection{Dataset Size Analysis}
 Dataset size analysis quantified the total number of valid images and the number of samples per class to evaluate dataset adequacy for machine learning. A dataset size summary was computed using the formula
 
 \begin{equation}
@@ -1009,10 +1010,10 @@ N_{\text{total}} \;=\; \sum_{c=1}^{C} n_c,
 where $N_\text{total}$ is the total dataset size and represents the number of images in class $c$. This analysis helped determine whether the dataset required augmentation or balancing to achieve acceptable sample diversity. Understanding dataset size also guided memory allocation and batch processing design during training. The results informed the scale and intensity of augmentation steps applied later in the pipeline.
 
 
-\subsection{Data Cleaning and Deduplication}\\
+\subsection{Data Cleaning and Deduplication}
 This phase ensured that only valid, readable, and unique images were retained for downstream processing. Cleaning the dataset prevented corrupted or incorrect samples from negatively influencing feature extraction and model training. Deduplication ensured statistical fairness by removing repeated images that could bias the classifier. Noise filtering techniques improved the quality of the images by minimizing distortions that interfere with texture- and frequency-based feature extraction. Overall, this phase established a clean and consistent dataset foundation for subsequent analysis.
 
-\subsubsection{Remove Corrupt Images}\\
+\subsubsection{Remove Corrupt Images}
 Removing corrupt images was essential to prevent errors during preprocessing and feature extraction. Corrupt images were identified using automated file validation, where each image was loaded to determine if its pixel data could be successfully decoded. If an image failed to load or returned incomplete data, it was removed from the dataset. This step ensured that only valid numerical pixel matrices were included, preventing downstream failures in operations such as resizing, filtering, and segmentation. Formally, an image $I$ was considered valid if its decoded matrix satisfied
 
 \begin{equation}
@@ -1021,13 +1022,13 @@ N_{\text{total}} \;=\; \sum_{c=1}^{C} n_c,
 
 Images failing this condition were classified as corrupt and excluded.
 
-\subsubsection{Remove Exact Duplicates}\\
+\subsubsection{Remove Exact Duplicates}
 Exact duplicates were removed to prevent redundancy and sampling bias during training. Duplicate detection was performed using hashing functions, where each image’s binary representation was converted into a hash value. If two images shared the same hash $h(I_1)=h(I_2)$, they were assumed to be identical. This ensured that the model did not “see” the same image multiple times, which would otherwise inflate performance and reduce generalization. Deduplication also optimized storage efficiency and reduced unnecessary computational load during processing.
 
-\subsubsection{Remove Non-Image Files}\\
+\subsubsection{Remove Non-Image Files}
 This step ensured that only valid image formats entered the pipeline by filtering files based on extension and successful decoding. In real-world datasets, directories may contain .txt, .json, .db, or temporary files that could disrupt automated processing. Non-image files were detected by verifying file extensions and validating whether the file content could be read as pixel data. Any file failing these conditions was excluded. This validation ensured a clean dataset composed solely of analyzable images.
 
-\subsubsection{Advanced Noise Filtering (Median → Wiener → Wavelet)}\\
+\subsubsection{Advanced Noise Filtering (Median → Wiener → Wavelet)}
 A three-stage noise reduction pipeline was applied to enhance image quality and preserve critical texture features. Median filtering removed salt-and-pepper noise by replacing each pixel with the median of its neighborhood, mathematically defined as
 \begin{equation}
 I'(x,y) \;=\; \operatorname{median}\{ I(i,j)\},
@@ -1050,7 +1051,7 @@ W' \;=\; \operatorname{soft}(W, \lambda)
 This combination preserved edges while stabilizing intensity values for feature extraction.
 
 \subsection{Data Preprocessing and Standardization}
-\subsubsection{Standardize Image Sizes}\\
+\subsubsection{Standardize Image Sizes}
 Standardizing image sizes ensured that all samples were represented by pixel matrices of consistent dimensions. Non-uniform image shapes cause inconsistencies in matrix operations such as convolution, frequency transforms, and texture computation. Each image was resized to a fixed resolution $H \times W$, expressed as
 
 \begin{equation}
@@ -1059,7 +1060,7 @@ I' \;=\; \text{resize}(I, H, W).
 
 This normalization ensured that every sample contributed equally during feature extraction. Standardized sizes also simplified batch processing and reduced computational variability.
 
-\subsubsection{Convert to RGB Format}\\
+\subsubsection{Convert to RGB Format}
 Converting all images to RGB ensured consistent color representation across the dataset. Since images may originate from various devices and formats—such as grayscale or RGBA—conversion standardized each image to three channels. The RGB conversion ensured that color-based features such as histograms and disease-specific ratios were computed consistently. Formally, each pixel was represented as
 
 \begin{equation}
@@ -1068,7 +1069,7 @@ Converting all images to RGB ensured consistent color representation across the 
 
 This uniform color structure prevented channel mismatches during feature extraction.
 
-\subsubsection{Calculate Normalization Parameters}\\
+\subsubsection{Calculate Normalization Parameters}
 Normalization parameters—the global dataset mean and standard deviation—were computed to standardize pixel intensity values. These parameters ensured that lighting differences across images did not bias feature extraction. The mean and standard deviation were calculated as:
 
 \begin{equation}
@@ -1085,13 +1086,13 @@ I' \;=\; \frac{I - \mu}{\sigma}.
 \end{equation}
 This improved algorithmic stability in downstream computations.
 
-\subsection{Dataset Organization and Splitting}\\
+\subsection{Dataset Organization and Splitting}
 This phase reorganized the cleaned dataset and prepared training, validation, and testing partitions. A clear 3-class structure—Healthy, Black Sigatoka, and Others—was established to support supervised classification. Stratified splitting ensured that class proportions remained consistent across all partitions. This prevented training bias and ensured performance metrics accurately represented the model’s ability to generalize.
 
-\subsubsection{Create 3-Class Structure (Healthy, Black Sigatoka, Others)}\\
+\subsubsection{Create 3-Class Structure (Healthy, Black Sigatoka, Others)}
 The dataset was grouped into three clearly defined classes to facilitate the supervised learning process. These categories reflected the study’s primary classification objectives. Organizing images into these classes ensured that labels were correctly aligned with visual features. The structure also supported consistent sampling during training and evaluation. This grouping served as the foundation for stratified splitting and performance analysis.
 
-\subsubsection{Create Stratified Train/Validation/Test Splits}\\
+\subsubsection{Create Stratified Train/Validation/Test Splits}
 Stratified splitting preserved the class distribution across training (70\%), validation (15\%), and testing (15\%) sets. Stratification ensured proportional representation of each class, computed as
 
 \begin{equation}
@@ -1105,10 +1106,10 @@ Sampling then maintained
 
 where $k$ denotes train, validation, or test partitions. This preserved statistical consistency across all splits and improved reliability of performance metrics.
 
-\subsection{Class Imbalance Handling}\\
+\subsection{Class Imbalance Handling}
 This phase addressed the natural imbalance in the dataset, where certain classes contained significantly more samples than others. Imbalanced datasets can bias machine-learning models to favor majority classes, leading to unreliable predictions for minority categories such as early-stage infection cases. By identifying imbalance early and applying corrective techniques, the study ensured that all classes contributed equally to training. This phase improved classifier robustness and prevented skewed model behavior. The steps included analyzing class statistics, augmenting minority samples, and matching class counts.
 
-\subsubsection{Analyze Class Imbalance}\\
+\subsubsection{Analyze Class Imbalance}
 Class imbalance was analyzed by computing the number of samples per class and comparing these counts to determine proportional differences. This was quantified using the imbalance ratio (IR), expressed as
 
 \begin{equation}
@@ -1117,7 +1118,7 @@ Class imbalance was analyzed by computing the number of samples per class and co
 
 where $n_c$ is the number of images in class $c$. A higher imbalance ratio indicates an underrepresented class. Visualization of sample distribution confirmed whether one or more classes required augmentation. This quantitative assessment provided the foundation for implementing corrective balancing methods.
 
-\subsubsection{Augment Minority Class}\\
+\subsubsection{Augment Minority Class}
 Minority classes were augmented using controlled image transformations that preserved medically relevant features while increasing sample diversity. Augmentation operations such as rotations, flips, translations, and color modifications expanded the dataset without altering disease appearance. Formally, augmentation can be represented as a transformation function
 
 \begin{equation}
@@ -1126,7 +1127,7 @@ Minority classes were augmented using controlled image transformations that pres
 
 where $T$ applies a parameterized transformation $0$ to image $I$. These transformations simulate natural variations in leaf orientation and lighting. Augmentation ensured that minority classes contributed equally during classifier training, preventing bias in learned decision boundaries.
 
-\subsubsection{Balance All Classes to Match Black Sigatoka Count}\\
+\subsubsection{Balance All Classes to Match Black Sigatoka Count}
 The final step involved adjusting all class counts to match the number of Black Sigatoka samples, which served as the target class reference. By equalizing sample counts, the study achieved a balanced dataset where each class had equivalent representation. This balancing reduced the risk of model overfitting toward majority classes and improved classification fairness. Formally, each class was expanded or trimmed to meet
 
 \begin{equation}
@@ -1135,10 +1136,10 @@ n_c^* \;=\; \max(n_1,\, n_2,\, n_3).
 
 Balanced class distributions ensure that traditional machine-learning classifiers operate under uniform statistical conditions.
 
-\subsection{Dataset Splitting (Balanced)}\\
+\subsection{Dataset Splitting (Balanced)}
 After balancing the dataset, new stratified splits were created to ensure that the train–validation–test sets remained equally represented. This step ensured that the benefits of balancing were preserved across all dataset partitions. Balanced splitting improved evaluation reliability and prevented misleading performance metrics caused by accidental distribution shifts. This stage also generated metadata files documenting the final dataset composition.
 
-\subsubsection{Create Stratified Splits from Balanced Dataset}\\
+\subsubsection{Create Stratified Splits from Balanced Dataset}
 Stratified sampling was applied again, this time using the balanced dataset to ensure equal representation of classes across all partitions. The proportion of samples for each split was preserved using the formula
 
 \begin{equation}
@@ -1147,7 +1148,7 @@ Stratified sampling was applied again, this time using the balanced dataset to e
 
 where $N_k$ is the number of samples allocated for split $k$ and $n_c^*$ is the balanced class size. Stratification prevented accidental dominance of any class within a partition. The resulting splits maintained structural consistency required for fair model comparison.
 
-\subsubsection{Analyze Split Distribution}\\
+\subsubsection{Analyze Split Distribution}
 After generating the stratified splits, the distribution of samples across each partition was verified to confirm statistical consistency. Verification computed the proportion of each class in each split and checked whether it matched the expected distribution within a small tolerance. The class proportion in split $k$ is given by
 
 \begin{equation}
@@ -1156,11 +1157,11 @@ After generating the stratified splits, the distribution of samples across each 
 
 Any deviations were corrected by adjusting sampling indices. This ensured that training, validation, and testing sets reflected the same balanced structure.
 
-\subsubsection{Visualize Splits}\\
+\subsubsection{Visualize Splits}
 Class distributions across the balanced splits were visualized using bar charts and summary plots. Visual inspection provided an intuitive check to confirm that each class was uniformly represented. Visualization complemented numerical verification, ensuring that no sampling error or imbalance occurred during the splitting process. Clear visualization also supports methodological transparency and reproducibility. This step validated the effectiveness of the balancing and stratification procedures.
 
 
-\subsubsection{Create Split Metadata}\\
+\subsubsection{Create Split Metadata}
 Metadata files were generated to document the filenames, labels, and partitions of all images in the balanced dataset. These metadata logs ensured that experiments could be reproduced exactly, even across different machines or researchers. A metadata table $M$ was generated containing rows of the form
 
 \begin{equation}
@@ -1169,9 +1170,9 @@ Metadata files were generated to document the filenames, labels, and partitions 
 
 This structured information also facilitated batch loading during feature extraction. Metadata creation ensured full traceability of dataset organization.
 
-\subsection{Feature Extraction for Traditional ML}\\
+\subsection{Feature Extraction for Traditional ML}
 This phase extracted quantitative descriptors from each image to capture texture, color, structural, and frequency characteristics relevant to Black Sigatoka detection. Feature extraction transforms raw pixel data into mathematically meaningful representations that can be interpreted by machine-learning algorithms. The extracted features included texture-based descriptors such as GLCM and LBP, frequency-domain representations such as DWT and FFT, color histograms, Hu moments, and disease-specific indicators. Each feature type contributed complementary information, improving the classifier’s ability to differentiate Healthy, Black Sigatoka, and Other leaf conditions. Together, these features formed a comprehensive representation of leaf appearance.
-\subsubsection{GLCM Texture Features}\\
+\subsubsection{GLCM Texture Features}
 Gray-Level Co-occurrence Matrix (GLCM) features were extracted to capture spatial relationships between pixel intensities, which are essential for distinguishing disease patterns. GLCM analyzes how often pairs of pixel intensities $(i,j)$ (i,j) occur at specific spatial offsets. From the co-occurrence matrix $P(i,j)$, P(i,j), several texture measures were computed, including contrast, homogeneity, energy, and correlation. For example, contrast was defined as
 
 \begin{equation}
@@ -1187,7 +1188,7 @@ while homogeneity was given by
 These features captured the roughness and uniformity of leaf textures, which are altered significantly by Black Sigatoka lesions.
 
 
-\subsubsection{LBP Texture Features}\\
+\subsubsection{LBP Texture Features}
 Local Binary Patterns (LBP) captured micro-texture variations by comparing each pixel with its surrounding neighbors. For a given pixel $p$, LBP computes a binary pattern by thresholding its neighbors:
 
 \begin{equation}
@@ -1207,7 +1208,7 @@ s(x) =
 This binary code reflects local texture differences, making LBP highly effective for identifying spot-like lesions characteristic of Black Sigatoka. Histograms of LBP codes were computed to summarize texture distributions. These descriptors provided strong discrimination between healthy smooth textures and infected rough patterns.
 
 
-\subsubsection{Discrete Wavelet Transform (DWT) Features}\\
+\subsubsection{Discrete Wavelet Transform (DWT) Features}
 Discrete Wavelet Transform (DWT) decomposed images into multiple frequency sub-bands that captured both coarse and fine details. The DWT generated approximation coefficients (LL) and detail coefficients (LH, HL, HH), reflecting horizontal, vertical, and diagonal frequency components. Mathematically, DWT is expressed as
 
 \begin{equation}
@@ -1215,7 +1216,7 @@ Discrete Wavelet Transform (DWT) decomposed images into multiple frequency sub-b
 \end{equation}
 
 where $\psi_s,_t$ is the wavelet basis scaled by $s$ and translated by $t$. Statistical features such as mean, energy, and standard deviation were calculated from each sub-band. DWT helped differentiate between smooth healthy leaf regions and frequency-rich diseased areas.
-\subsubsection{Fast Fourier Transform (FFT) Features}\\
+\subsubsection{Fast Fourier Transform (FFT) Features}
 Fast Fourier Transform (FFT) converted the image from spatial to frequency domain to highlight repetitive patterns caused by disease progression. FFT computes the frequency spectrum as
 
 \begin{equation}
@@ -1230,7 +1231,7 @@ Magnitude and phase components were analyzed, with emphasis on frequency magnitu
 
 High-frequency energy often reflects rough or speckled structures associated with fungal lesions, while low-frequency content characterizes smooth leaf surfaces. FFT-derived statistics captured global frequency trends relevant to disease identification.
 
-\subsubsection{Histogram Features}\\
+\subsubsection{Histogram Features}
 Color histograms were computed across RGB and HSV channels to quantify color distribution in each image. Each histogram represented the frequency of pixel intensities within predefined bins:
 
 \begin{equation}
@@ -1245,7 +1246,7 @@ where $b$ denotes a histogram bin. These features captured variations in leaf co
 
 Histograms provided stable color descriptors that complemented structural feature sets.
 
-\subsubsection{Hu Moments}\\
+\subsubsection{Hu Moments}
 Hu moments captured global shape characteristics derived from second-order image moments. Central moments were computed as
 
 \begin{equation}
@@ -1264,7 +1265,7 @@ followed by calculating seven invariant Hu moments $\phi_1,...,\phi_7.$ For exam
 
 where $\eta _{pq}$are normalized central moments. These descriptors are invariant to rotation, scaling, and translation, making them suitable for characterizing leaf shapes and deformation patterns associated with disease.
 
-\subsubsection{Color Features}\\
+\subsubsection{Color Features}
 Color features quantified pigmentation changes caused by Black Sigatoka, including shifts toward brown, black, or yellow. Pixel-level measures such as average RGB values were computed:
 
 \begin{equation}
@@ -1274,7 +1275,7 @@ Color features quantified pigmentation changes caused by Black Sigatoka, includi
 where $ C \in (R, G, B )$
 . Additional ratios such as green-to-red (G/R) and brown intensity were extracted to characterize chlorosis and necrosis. These features captured global color trends that differ significantly among healthy leaves and infected ones. Color descriptors complemented texture-based features to improve classifier discrimination.
 
-\subsubsection{Disease-Specific Features}\\
+\subsubsection{Disease-Specific Features}
 Disease-specific features targeted visual symptoms unique to Black Sigatoka, such as streak intensity, lesion darkness, and edge density. These metrics were computed using color segmentation masks, pixel intensity thresholds, and directional texture measures. For example, the dark lesion ratio was computed as
 
 \begin{equation}
@@ -1282,10 +1283,10 @@ Disease-specific features targeted visual symptoms unique to Black Sigatoka, suc
 \end{equation}
 
 where $T_d$ is a disease threshold derived from dataset intensity histograms. By extracting quantitative indicators of disease severity, these features strengthened the classifier’s ability to recognize infection patterns.
-\subsection{Feature Preprocessing and Selection}\\
+\subsection{Feature Preprocessing and Selection}
 This phase ensured that all extracted features were clean, consistent, and suitable for machine-learning classification. Raw feature vectors may contain redundant, constant, or missing values that negatively affect classifier performance, so preprocessing was necessary to standardize and optimize the feature set. Scaling, encoding, and feature selection techniques were used to ensure that the resulting feature vectors had meaningful variance, numerical stability, and discriminative power. These steps reduced dimensionality, removed noise, and improved training efficiency. The resulting feature matrix served as a high-quality input for the classifiers.
 
-\subsubsection{Remove Constant Features}\\
+\subsubsection{Remove Constant Features}
 Constant features were removed because they provide no discriminative power for classification and unnecessarily increase feature dimensionality. A feature $f$ is considered constant if
 
 \begin{equation}
@@ -1294,7 +1295,7 @@ Constant features were removed because they provide no discriminative power for 
 
 meaning that all samples share identical values for that feature. Such features contribute nothing to model learning and can reduce computational efficiency. Removing them prevents algorithms from wasting processing time on uninformative data. This step ensured that the feature matrix consisted only of meaningful, variable descriptors.
 
-\subsubsection{Handle Missing Values}\\
+\subsubsection{Handle Missing Values}
 Missing feature values were identified and corrected to prevent errors during classifier training. Missing entries may arise from images where specific transformations fail, such as LBP computation on small patches or wavelet coefficients returning undefined values. Missing values were handled using imputation, typically by replacing them with the feature mean:
 
 \begin{equation}
@@ -1306,7 +1307,7 @@ f_i, & f_i \neq \emptyset,\\[6pt]
 
 This ensured numerical completeness and prevented downstream algorithms from encountering invalid values. Proper handling of missing data maintained dataset integrity.
 
-\subsubsection{Encode Labels}\\
+\subsubsection{Encode Labels}
 Label encoding converted categorical class labels (Healthy, Black Sigatoka, Others) into numerical values for machine-learning compatibility. Each class label was mapped to an integer $y \in$ {0, 1, 2}, enabling computation of loss functions and classification metrics. Formally,
 
 \begin{equation}
@@ -1315,7 +1316,7 @@ Label encoding converted categorical class labels (Healthy, Black Sigatoka, Othe
 
 where $E$ is the encoding function. Encoding ensured that all samples had machine-interpretable identifiers for supervised learning. This step allowed classifiers to process class information in a mathematically consistent manner.
 
-\subsubsection{Scale Features}\\
+\subsubsection{Scale Features}
 Feature scaling standardized the numerical ranges of all features to ensure uniform contribution during training. Without scaling, features with larger numeric ranges can dominate distance-based metrics, especially for SVM and k-Nearest Neighbors. Standardization was performed using
 
 \begin{equation}
@@ -1324,7 +1325,7 @@ Feature scaling standardized the numerical ranges of all features to ensure unif
 
 where $\mu_f$ and $\sigma _f$ are the feature’s mean and standard deviation. Scaling stabilized gradient computations and improved model convergence. This ensured fair representation of all feature dimensions.
 
-\subsubsection{Feature Selection (Random Forest, ANOVA, RFE)}\\
+\subsubsection{Feature Selection (Random Forest, ANOVA, RFE)}
 Multiple feature-selection techniques were used to retain only the most informative descriptors. Random Forest computed feature importance using impurity reduction, expressed as
 
 \begin{equation}
@@ -1340,7 +1341,7 @@ ANOVA evaluated features using F-scores:
 
 Recursive Feature Elimination (RFE) iteratively removed the least important features based on classifier weights. Combining these techniques ensured stable, high-quality feature subsets and reduced dimensionality for optimal model performance.
 
-\subsubsection{Create Testing Pipeline}\\
+\subsubsection{Create Testing Pipeline}
 A unified feature-processing pipeline was constructed to ensure that new images undergo identical preprocessing steps as training samples. The pipeline combined feature extraction, scaling, feature selection, and classification into a single sequential process. Formally, the pipeline can be represented as
 
 \begin{equation}
@@ -1348,10 +1349,10 @@ A unified feature-processing pipeline was constructed to ensure that new images 
 \end{equation}
 
 where $I$ is the input image, $F$ is feature extraction, $S$ is scaling and selection, and $C$ is classification. This ensured reproducibility and prevented preprocessing mismatches between training and deployment. The pipeline was saved for automated inference.
-\subsection{Model Training with Traditional ML}\\
+\subsection{Model Training with Traditional ML}
 This phase involved training multiple classical machine-learning classifiers on the optimized feature set. Training procedures ensured that classifiers learned discriminative patterns derived from textures, colors, and frequency-domain representations. Cross-validation was used to evaluate generalization performance across multiple subsets of the training data. The best-performing model based on accuracy, consistency, and stability was selected for final evaluation. This ensured that the chosen classifier represented the most reliable model for deployment.
 
-\subsubsection{Initialize Classifiers (SVM, Random Forest, Gradient Boosting, etc.)}\\
+\subsubsection{Initialize Classifiers (SVM, Random Forest, Gradient Boosting, etc.)}
 Several machine-learning classifiers were initialized to compare performance across different decision boundaries and learning mechanisms. Support Vector Machines (SVM) attempted to find the optimal separating hyperplane
 
 \begin{equation}
@@ -1363,7 +1364,7 @@ Random Forest used an ensemble of decision trees, improving stability through ba
 Gradient Boosting sequentially minimized the loss function by adding trees that corrected previous errors.
 Initializing diverse classifiers ensured a broad performance comparison across feature sets.
 
-\subsubsection{Train Classifiers}\\
+\subsubsection{Train Classifiers}
 Each classifier was trained on the standardized feature matrix, allowing it to learn discriminative patterns across classes. Training involved optimizing model parameters to minimize classification error:
 
 \begin{equation}
@@ -1373,7 +1374,7 @@ Each classifier was trained on the standardized feature matrix, allowing it to l
 where $L$ is a loss function such as cross-entropy.
 During training, models learned associations between feature vectors and target labels. Training multiple classifiers ensured identification of the most suitable algorithm for this dataset. Proper training allowed the models to interpret complex disease-related patterns.
 
-\subsubsection{Cross-Validation}\\
+\subsubsection{Cross-Validation}
 Cross-validation was used to measure model stability and reduce overfitting. The dataset was divided into $k$ folds, with training and validation repeated 
 $k$ times. The cross-validation score was computed as
 
@@ -1383,7 +1384,7 @@ $k$ times. The cross-validation score was computed as
 
 This method provided a reliable estimate of how well the model generalizes to unseen data. Cross-validation also identified models with consistent performance across different splits. It ensured that the chosen model was robust and dependable.
 
-\subsubsection{Select Best Model}\\
+\subsubsection{Select Best Model}
 The final model was selected based on classification accuracy, stability, and cross-validation performance. Metrics such as accuracy, precision, recall, and F1-score were analyzed to determine the strongest classifier. The best model achieved optimal balance between sensitivity to disease patterns and specificity in distinguishing healthy samples. Formally, the chosen model satisfied
 
 \begin{equation}
@@ -1393,10 +1394,10 @@ M^{*} \;=\; \underset{M \in \mathcal{C}}{\operatorname{arg\,max}} \; \mathrm{CV}
 where $C$ is the set of trained classifiers.
 Selecting the best model ensured reliable performance for deployment.
 
-\subsection{Model Evaluation and Final Testing}\\
+\subsection{Model Evaluation and Final Testing}
 This phase assessed the performance of the selected classifier using the previously unseen test set. Evaluation metrics provided a quantitative measure of how well the model distinguished Healthy, Black Sigatoka, and Other leaf conditions under realistic conditions. The evaluation process included accuracy computations, confusion matrix analysis, ROC and precision-recall curve generation, and examination of misclassified samples. These evaluation tools allowed detailed analysis of model strengths, limitations, and failure patterns, ensuring the classifier was reliable for deployment. This phase served as the final verification before field-level application.
 
-\subsubsection{Comprehensive Model Evaluation}\\
+\subsubsection{Comprehensive Model Evaluation}
 Comprehensive evaluation involved measuring multiple performance indicators to fully characterize the classifier’s behavior. Accuracy was computed as
 
 \begin{equation}
@@ -1417,12 +1418,12 @@ Precision, recall, and F1-score were computed per class to assess the model’s 
 \end{equation}
 Evaluating these metrics ensured that classification decisions were both reliable and clinically meaningful.
 
-\subsubsection{Confusion Matrix}\\
+\subsubsection{Confusion Matrix}
 The confusion matrix provided a detailed visualization of how predictions were distributed across the three classes. The matrix elements $M_{i,j}$
  represented the number of samples belonging to actual class 
 $i$ that were predicted as class $j$. Ideally, correct predictions accumulate along the diagonal $M_{i,i}$, while off-diagonal values indicate misclassifications. The confusion matrix allowed identification of systematic errors, such as mistaking diseased leaves for the “Others” category or confusing mild symptoms with healthy samples. Analysis of the matrix guided refinement of feature sets and helped validate the model’s decision boundaries.
 
-\subsubsection{ROC and Precision-Recall Curves}\\
+\subsubsection{ROC and Precision-Recall Curves}
 Receiver Operating Characteristic (ROC) curves were generated for each class to evaluate model discrimination capability at varying decision thresholds. The ROC curve plots the True Positive Rate (TPR) versus False Positive Rate (FPR), defined as
 
 \begin{equation}
@@ -1439,10 +1440,10 @@ The Area Under the Curve (AUC) quantified separation capability:
 
 Precision-recall curves were also generated to assess performance on imbalanced classes. These curves provided deeper insight into how the classifier performs under varying levels of strictness.
 
-\subsubsection{Misclassification Analysis}\\
+\subsubsection{Misclassification Analysis}
 Misclassified samples were analyzed to identify patterns that could explain classification errors. This involved inspecting the corresponding images to determine whether blur, shadows, overlapping leaves, or early-stage symptoms contributed to the misclassification. Statistical summaries of misclassified features were computed to detect whether specific feature subsets (e.g., low-frequency DWT coefficients) contributed to confusion. Misclassification analysis also helped validate whether errors stemmed from data limitations or model limitations. Understanding these issues guided refinement of preprocessing and feature extraction for future improvements.
 
-\subsubsection{Final Model Summary}\\
+\subsubsection{Final Model Summary}
 The final model summary consolidated evaluation results, selected classifier parameters, and quantitative performance metrics. This included reporting optimal hyperparameters, selected features, and the final test accuracy and per-class F1-scores. The selected model satisfied
 
 \begin{equation}
@@ -1454,7 +1455,7 @@ ensuring that it was the most robust among all trained models. The summary provi
 \subsection{Enhanced Leaf Segmentation}
 This phase implemented a series of segmentation techniques to isolate leaf regions and highlight disease-specific patterns. Segmentation reduces irrelevant background information and ensures that extracted features originate only from meaningful leaf areas. Multiple segmentation methods were used to ensure robustness against variable lighting, leaf overlaps, and complex backgrounds. The combination of color-based, threshold-based, and region-based segmentation techniques improved the clarity of disease-affected regions before analysis. Segmentation enhanced the accuracy of feature extraction and disease visualization.
 
-\subsubsection{Color-Based Segmentation}\\
+\subsubsection{Color-Based Segmentation}
 Color-based segmentation used color thresholds in RGB and HSV spaces to isolate leaf regions from the background. This method leverages the distinct color profile of banana leaves compared to surrounding elements. Pixel selection followed
 
 \begin{equation}
@@ -1463,7 +1464,7 @@ Color-based segmentation used color thresholds in RGB and HSV spaces to isolate 
 
 where $C_{leaf}$ is a predefined leaf color range. This approach reliably extracted leaf surfaces under controlled and moderately varying lighting conditions. It served as the initial segmentation step before applying more sophisticated methods.
 
-\subsubsection{Adaptive Thresholding}\\
+\subsubsection{Adaptive Thresholding}
 Adaptive thresholding adjusted pixel thresholds dynamically based on local neighborhood statistics. Unlike global thresholding, adaptive methods compute a threshold for each pixel region as
 
 \begin{equation}
@@ -1472,7 +1473,7 @@ Adaptive thresholding adjusted pixel thresholds dynamically based on local neigh
 
 where $\mu _{N(x,y)}$ is the mean intensity of the local neighborhood and $C$ is a constant. This technique effectively handles uneven illumination across the leaf surface. Adaptive thresholding isolated disease spots even when lighting was inconsistent. It improved robustness of feature extraction from dark streaks and patches.
 
-\subsubsection{Otsu Thresholding}\\
+\subsubsection{Otsu Thresholding}
 Otsu’s method computed an optimal global threshold by maximizing inter-class variance between foreground and background. The optimal threshold $T^*$ satisfies
 
 \begin{equation}
@@ -1487,13 +1488,13 @@ where
 
 This technique is effective when disease lesions exhibit strong contrast relative to healthy tissue. It provided a stable binary mask for downstream segmentation and morphological refinement. Otsu thresholding served as one of the primary methods for highlighting infected regions.
 
-\subsubsection{GrabCut Enhanced}\\
+\subsubsection{GrabCut Enhanced}
 GrabCut segmentation used iterative graph-cut optimization to extract foreground leaf regions. The method modeled pixel labels using Gaussian Mixture Models (GMMs) for foreground and background, then refined segmentation via min-cut:
 
 where $U$ is the data term and 
 $V$ is the smoothness term. This iterative optimization allowed accurate boundary extraction even under complex backgrounds. Enhanced GrabCut parameters were used to better capture narrow or irregular Black Sigatoka streaks along leaf edges. This method minimized background noise in the extracted region of interest.
 
-\subsubsection{Watershed Enhanced}\\
+\subsubsection{Watershed Enhanced}
 Enhanced watershed segmentation treated image gradients as a topographic surface and identified boundaries where gradient magnitude was highest. Gradient magnitude was computed as
 
 \begin{equation}
@@ -1502,13 +1503,13 @@ G(x,y) \;=\; \sqrt{ \left( \partial_x I \right)^2 \;+\; \left( \partial_y I \rig
 
 By identifying catchment basins and watershed lines, the algorithm separated touching or overlapping leaf regions. Enhanced markers were used to reduce over-segmentation. Watershed improved boundary accuracy around disease-affected regions, particularly where lesions exhibit high-contrast edges.
 
-\subsubsection{K-Means Robust Segmentation}\\
+\subsubsection{K-Means Robust Segmentation}
 K-Means clustering partitioned pixel colors into clusters representing leaf tissue, disease lesions, and background. The algorithm minimized
 
 
 where $μ_i$ is the centroid of cluster $C_i$Robust clustering parameters helped separate dark patches associated with fungal infection. K-Means served as a flexible method for grouping visually distinct leaf regions. It improved lesion localization before extracting disease-related features.
 
-\subsubsection{K-Means LAB Optimized}\\
+\subsubsection{K-Means LAB Optimized}
 LAB color space was used to improve segmentation consistency across lighting variations. K-Means clustering was applied to the LAB representation, which separates luminance $L$ from chromatic components $a$ and $b$. Working in LAB reduced sensitivity to brightness differences and emphasized color differences:
 
 \begin{equation}
@@ -1526,10 +1527,10 @@ A multi-cluster K-Means configuration with higher cluster counts captured comple
 
 This captured intermediate disease stages and subtle discolorations. Multi-cluster segmentation provided more detailed lesion masks that could be used for stage analysis and morphological measurements. This method supported downstream disease progression assessment.
 
-\subsection{Black Sigatoka-Specific Segmentation}\\
+\subsection{Black Sigatoka-Specific Segmentation}
 This phase focused on isolating and analyzing disease regions that are specifically associated with Black Sigatoka infection. Unlike generic segmentation methods, this stage used domain-specific color, texture, and luminance cues that are known symptoms of the disease during its early, intermediate, and late stages. By integrating LAB color space analysis, HSV cluster interpretation, and multi-stage lesion grouping, the algorithm differentiated healthy tissue from symptomatic regions with higher precision. This disease-targeted segmentation ensured that extracted lesion metrics were biologically meaningful and aligned with visual symptom progression described in agricultural literature. The outputs generated in this section were also essential for quantifying disease severity and enabling stage-based visualization.
 
-\subsubsection{Disease Stage Segmentation (Early, Intermediate, Late)}\\
+\subsubsection{Disease Stage Segmentation (Early, Intermediate, Late)}
 Disease stage segmentation classified each pixel cluster according to its similarity to known Black Sigatoka symptom colors. Symptom progression typically transitions from yellow streaks (early) to red-brown lesions (intermediate) and finally to nearly black necrotic regions (late). Clustering was performed in LAB and HSV color spaces to capture both luminance changes and chromatic cues, reducing sensitivity to illumination variations. Each cluster centroid $c_i=(h_i,s_i, v_i$ was evaluated using predefined color thresholds associated with the three disease stages. The classification rule followed
 
 \begin{equation}
@@ -1544,7 +1545,7 @@ Disease stage segmentation classified each pixel cluster according to its simila
 where each 
 $Ω$ represents empirically defined symptom regions. This stage classification separated lesions based on their expected biological development pattern.
 
-\subsubsection{Stage-Wise Mask Generation}\\
+\subsubsection{Stage-Wise Mask Generation}
 After determining disease stage clusters, separate binary masks were created corresponding to early, intermediate, and late symptoms. Each mask $M_s(x,y)$ was defined as
 
 \begin{equation}
@@ -1560,7 +1561,7 @@ where $s∈$ {early, mid, late}. Morphological operations such as opening and cl
 
 
 
-\subsubsection{Disease Statistics Calculation}\\
+\subsubsection{Disease Statistics Calculation}
 To quantify severity, pixel counts for each disease stage were computed from their respective masks. Let $N_s$ denote the number of pixels belonging to stage $s$. This was computed by
 
 \begin{equation}
@@ -1583,7 +1584,7 @@ These numerical results quantified disease distribution and served as an objecti
 
 
 
-\subsubsection{Visualization of Disease Progression}\\
+\subsubsection{Visualization of Disease Progression}
 A composite visualization mapped all disease stages onto the enhanced leaf image using a color-coded overlay. Early stages were rendered in yellow, intermediate stages in orange, and late necrotic areas in red, while healthy tissue was colored green. This visualization was formed using a weighted overlay:
 
 \begin{equation}
