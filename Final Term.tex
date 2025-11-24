@@ -1,33 +1,42 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+
+% 1. Core IEEE and math packages
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{soul}
-\usepackage{pifont}
-\usepackage{siunitx}
-\sisetup{group-separator = {,}, group-minimum-digits = 4}
-\usepackage{threeparttable}
-\usepackage{tabularx}
-\usepackage{tikz}
-\usepackage{multirow}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}  
-\usepackage{pgfplotstable}
-\usepackage{booktabs,array}
 \usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
- %dari ko nag start add sa package
-\usepackage{ragged2e}
+
+% 2. Table and formatting packages
+\usepackage{booktabs,array}
+\usepackage{tabularx}
+\usepackage{threeparttable}
 \usepackage{multirow}
-\usepackage{array}
-\usepackage{hyperref}
+
+% 3. Graphics and plotting packages
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
 \usepackage{pgf-pie}
 \usetikzlibrary{patterns}
+\pgfplotsset{compat=1.18}
+
+% 4. Special symbols and units
+\usepackage{pifont}
+\usepackage{siunitx}
+\sisetup{group-separator = {,}, group-minimum-digits = 4}
+
+% 5. Text formatting packages
+\usepackage{soul}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+
+% 7. HYPERREF - MUST BE LOADED LAST (except for very specific packages)
+\usepackage{hyperref}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
 \title{Enhanced Black Sigatoka Detection Using Multi-Stage Wiener-Wavelet-Median Filtering with Wavelet and Fourier Transform Features}
@@ -257,6 +266,7 @@ A predominant gap across most studies is the limited generalizability and scalab
 Another critical area of concern is the methodological and validation shortcomings. Most studies employed limited evaluation metrics, primarily focusing on accuracy without comprehensive analysis of precision, recall, or F1-scores across different disease classes, especially the study of Chaudhari \& Patil \cite{chaudhari2020banana} and Jamjoom et al. \cite{Jamjoom2023}. The segmentation approaches varied widely, with Chaudhari \& Patil \cite{chaudhari2020banana} using K-means clustering and Ahmed et al. \cite{ahmad2021leaf} employing Otsu's method and watershed algorithms, but none provided comparative analysis of segmentation effectiveness. Additionally, there was a consistent lack of severity quantification in disease detection, with only Escudero et al. \cite{escudero2021development} addressing multiple severity levels using the Fouré scale. The feature extraction methods, while diverse—ranging from GLCM and NGTDM in Evuri \cite{evuri2023banana} to DWT and FFT in Escudero et al. \cite{escudero2021development}, lacked standardized evaluation of their relative contributions to model performance. These methodological gaps are compounded by insufficient attention to computational efficiency and the absence of robustness testing against varying lighting conditions, image qualities, and background complexities that characterize real agricultural environments.
 
 Table \ref{tab:disease-detection-comparison} summarizes the key methodologies and findings from the reviewed studies on plant disease detection.
+
 \begin{table*}[htbp]
 \centering
 \begin{threeparttable}
@@ -296,7 +306,7 @@ Escudero et al. (2020) \cite{escudero2021development} &
 Banana: Black Sigatoka (4 levels) & 
 Gaussian filtering, HSV conversion, Contrast enhancement & 
 DWT, FFT, Histogram & 
-Ensemble Trees: 80.58\%\pm 1.05\% & 
+Ensemble Trees: 80.58\% $\pm$ 1.05\% & 
 Moderate accuracy, Single disease, No multi-crop validation \\
 
 Iqbal \& Talukder (2021) \cite{iqbal2020detection} & 
@@ -614,108 +624,107 @@ Others (Combined 15 Classes) & 5,767 & ~33.3\% \\
 The main contributor of the compiled dataset is the Nelson Mandela African Institute of Science and Technology, which provided a dataset of images captured from the Harvard Dataverse \cite{mduma2022dataset}. This dataset contains high-quality images of banana leaves affected by various diseases, such as BS and Fusarium Wilt, contributing significantly to the study of banana plant health. Another major contributor is the Medhi and Deb dataset \cite{medhi2022dataset}, which includes images captured using a Mendeley platform. It focuses on diseases like Fusarium Wilt and BS, and potassium deficiencies. Additionally, Das et al. \cite{das2025dataset} contributed dataset which covers a broad spectrum of banana leaf diseases, including healthy leaves. The Images of Nutrient Deficient Banana Plant Leaves dataset by Sunitha et al. \cite{sunitha2025dataset} includes data on nutrient deficiencies like zinc, iron, and calcium, crucial for understanding plant nutrition and its impact on banana crops. These datasets, as summarized in the Table \ref{tab:datasetreferences}, provide key references for training models to detect BS vs. Healthy vs. Non-BS diseases.
 
 \begin{table*}[htbp]
-\centering
-\begin{threeparttable}
-\caption{\textbf{Summary of Dataset References Used in the Study}}
-\label{tab:datasetreferences}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{
-    >{\raggedright\arraybackslash}p{1.7cm}  % Author
-    >{\centering\arraybackslash}p{2.7cm}  % Dataset Name
-    >{\centering\arraybackslash}p{1.3cm}  % Platform
-    >{\centering\arraybackslash}p{1.3cm}  % Total Images
-    >{\centering\arraybackslash}p{1.2cm}  % Image Size Pixel
-    >{\centering\arraybackslash}p{1.0cm}  % Format
-    >{\centering\arraybackslash}p{1.3cm}  % Size (Bytes)
-    >{\centering\arraybackslash}X         % Key Classes
-}
-\toprule
-\textbf{Author} &
-\textbf{Dataset Name} &
-\textbf{Platform} &
-\textbf{Total Image Count} &
-\textbf{Image Size} &
-\textbf{Format} &
-\textbf{Size (Bytes)} &
-\textbf{Key Classes Covered} \\
-\midrule
-
-Mduma, et al. (2022) \cite{mduma2022dataset} &
-The Nelson Mandela African Institution of Science and Technology Bananas Dataset &
-Harvard Dataverse &
-16,092 raw &
-1024$\times$768 &
-JPEG &
-7.7 GB &
-Black Sigatoka, Healthy, Fusarium Wilt \\
-
-\addlinespace
-
-Medhi \& Deb (2022) \cite{medhi2022dataset} &
-PSFD-Musa Dataset &
-Mendeley Data &
-8000 raw &
-256$\times$256 &
-JPEG &
-16.5 MB &
-Potassium Deficiency, Bacterial Soft Rot, Banana Fruit Scarring Beetle, Black Sigatoka, Panama disease, etc. \\
-
-\addlinespace
-
-Arman (2023) \cite{arman2023dataset} &
-Banana Leaf Spot Diseases Dataset &
-Kaggle &
-937 raw, 1600 aug. &
-224$\times$224 &
-JPEG &
-40.05 MB &
-Black Sigatoka, Cordana, Pestalotiopsis \\
-
-\addlinespace
-
-Das, et al. (2025) \cite{das2025dataset} &
-Banana and Banana Leaf Dataset for Classification and Disease Detection &
-Mendeley Data &
-2375 raw, 9513 aug. &
-1000\times750 &
-JPEG &
-329 MB &
-Banana Skipper Damage, Black Sigatoka, Chewing Insect Damage, Healthy Banana, Healthy, Panama Wilt Disease, etc. \\
-
-\addlinespace
-
-Kapadnis (2023) \cite{kapadnis2023dataset} &
-Banana Disease Recognition Dataset &
-Kaggle &
-408 raw, 2856 aug. &
-512\times512 &
-JPEG &
-127.27 MB &
-Healthy, Bract Mosaic Virus Disease, Black Sigatoka, Insect Pest Diseases, Moko Disease, Panama Disease \\
-
-\addlinespace
-
-Sunitha, et al. (2023/2025) \cite{sunitha2025dataset} &
-Images of Nutrient Deficient Banana Plant Leaves &
-Mendeley Data &
-3950 raw, 7500 aug. &
-255\times255 &
-JPEG/PNG &
-157 MB &
-Healthy and Nutrient Deficiencies (Boron, Calcium, Iron, Potassium, Manganese, Magnesium, Sulphur and Zinc) \\
-
-\bottomrule
-\end{tabularx}
-
-
-\begin{tablenotes}
-\footnotesize
-\item \textit{aug. – Augmentation of raw images.}
-\end{tablenotes}
-
-\end{threeparttable}
-
+	\centering
+	\begin{threeparttable}
+		\caption{\textbf{Summary of Dataset References Used in the Study}}
+		\label{tab:datasetreferences}
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabularx}{\textwidth}{
+				>{\raggedright\arraybackslash}p{1.7cm}  % Author
+				>{\centering\arraybackslash}p{2.7cm}  % Dataset Name
+				>{\centering\arraybackslash}p{1.3cm}  % Platform
+				>{\centering\arraybackslash}p{1.3cm}  % Total Images
+				>{\centering\arraybackslash}p{1.2cm}  % Image Size Pixel
+				>{\centering\arraybackslash}p{1.0cm}  % Format
+				>{\centering\arraybackslash}p{1.3cm}  % Size (Bytes)
+				>{\centering\arraybackslash}X         % Key Classes
+			}
+			\toprule
+			\textbf{Author} &
+			\textbf{Dataset Name} &
+			\textbf{Platform} &
+			\textbf{Total Image Count} &
+			\textbf{Image Size} &
+			\textbf{Format} &
+			\textbf{Size (Bytes)} &
+			\textbf{Key Classes Covered} \\
+			\midrule
+			
+			Mduma, et al. (2022) \cite{mduma2022dataset} &
+			The Nelson Mandela African Institution of Science and Technology Bananas Dataset &
+			Harvard Dataverse &
+			16,092 raw &
+			1024$\times$768 &  % Already correct
+			JPEG &
+			7.7 GB &
+			Black Sigatoka, Healthy, Fusarium Wilt \\
+			
+			\addlinespace
+			
+			Medhi \& Deb (2022) \cite{medhi2022dataset} &
+			PSFD-Musa Dataset &
+			Mendeley Data &
+			8000 raw &
+			256$\times$256 &  % Already correct
+			JPEG &
+			16.5 MB &
+			Potassium Deficiency, Bacterial Soft Rot, Banana Fruit Scarring Beetle, Black Sigatoka, Panama disease, etc. \\
+			
+			\addlinespace
+			
+			Arman (2023) \cite{arman2023dataset} &
+			Banana Leaf Spot Diseases Dataset &
+			Kaggle &
+			937 raw, 1600 aug. &
+			224$\times$224 &  % Already correct
+			JPEG &
+			40.05 MB &
+			Black Sigatoka, Cordana, Pestalotiopsis \\
+			
+			\addlinespace
+			
+			Das, et al. (2025) \cite{das2025dataset} &
+			Banana and Banana Leaf Dataset for Classification and Disease Detection &
+			Mendeley Data &
+			2375 raw, 9513 aug. &
+			1000$\times$750 &  % FIXED: Added $...$
+			JPEG &
+			329 MB &
+			Banana Skipper Damage, Black Sigatoka, Chewing Insect Damage, Healthy Banana, Healthy, Panama Wilt Disease, etc. \\
+			
+			\addlinespace
+			
+			Kapadnis (2023) \cite{kapadnis2023dataset} &
+			Banana Disease Recognition Dataset &
+			Kaggle &
+			408 raw, 2856 aug. &
+			512$\times$512 &  % FIXED: Added $...$
+			JPEG &
+			127.27 MB &
+			Healthy, Bract Mosaic Virus Disease, Black Sigatoka, Insect Pest Diseases, Moko Disease, Panama Disease \\
+			
+			\addlinespace
+			
+			Sunitha, et al. (2023/2025) \cite{sunitha2025dataset} &
+			Images of Nutrient Deficient Banana Plant Leaves &
+			Mendeley Data &
+			3950 raw, 7500 aug. &
+			255$\times$255 &  % FIXED: Added $...$
+			JPEG/PNG &
+			157 MB &
+			Healthy and Nutrient Deficiencies (Boron, Calcium, Iron, Potassium, Manganese, Magnesium, Sulphur and Zinc) \\
+			
+			\bottomrule
+		\end{tabularx}
+		
+		\begin{tablenotes}
+			\footnotesize
+			\item \textit{aug. – Augmentation of raw images.}
+		\end{tablenotes}
+		
+	\end{threeparttable}
 \end{table*}
+
 
 \begin{figure*}[htbp]
     \centering
@@ -1414,7 +1423,7 @@ Precision, recall, and F1-score were computed per class to assess the model’s 
 \text{Recall}=\frac{TP}{TP+FN},
 \end{equation}
 \begin{equation}
-\text{F1}=2\frac{\text{Precision ⋅ Recall}}{\text{Precision + Recall}},
+\text{F1}=2\frac{\text{Precision} \cdot \text{Recall}}{\text{Precision + Recall}},
 \end{equation}
 Evaluating these metrics ensured that classification decisions were both reliable and clinically meaningful.
 
@@ -1459,7 +1468,7 @@ This phase implemented a series of segmentation techniques to isolate leaf regio
 Color-based segmentation used color thresholds in RGB and HSV spaces to isolate leaf regions from the background. This method leverages the distinct color profile of banana leaves compared to surrounding elements. Pixel selection followed
 
 \begin{equation}
-    S={(x,y)∣I(x,y)\in C_{leaf}},
+S=\{(x,y) \mid I(x,y)\in C_{leaf}\},
 \end{equation}
 
 where $C_{leaf}$ is a predefined leaf color range. This approach reliably extracted leaf surfaces under controlled and moderately varying lighting conditions. It served as the initial segmentation step before applying more sophisticated methods.
@@ -1468,7 +1477,7 @@ where $C_{leaf}$ is a predefined leaf color range. This approach reliably extrac
 Adaptive thresholding adjusted pixel thresholds dynamically based on local neighborhood statistics. Unlike global thresholding, adaptive methods compute a threshold for each pixel region as
 
 \begin{equation}
-    T(x,y)=μ_{N(x,y)}−C,
+    T(x,y)=\mu_{N(x,y)}-C,
 \end{equation}
 
 where $\mu _{N(x,y)}$ is the mean intensity of the local neighborhood and $C$ is a constant. This technique effectively handles uneven illumination across the leaf surface. Adaptive thresholding isolated disease spots even when lighting was inconsistent. It improved robustness of feature extraction from dark streaks and patches.
@@ -1507,7 +1516,7 @@ By identifying catchment basins and watershed lines, the algorithm separated tou
 K-Means clustering partitioned pixel colors into clusters representing leaf tissue, disease lesions, and background. The algorithm minimized
 
 
-where $μ_i$ is the centroid of cluster $C_i$Robust clustering parameters helped separate dark patches associated with fungal infection. K-Means served as a flexible method for grouping visually distinct leaf regions. It improved lesion localization before extracting disease-related features.
+where $\mu_i$ is the centroid of cluster $C_i$ Robust clustering parameters helped separate dark patches associated with fungal infection. K-Means served as a flexible method for grouping visually distinct leaf regions. It improved lesion localization before extracting disease-related features.
 
 \subsubsection{K-Means LAB Optimized}
 LAB color space was used to improve segmentation consistency across lighting variations. K-Means clustering was applied to the LAB representation, which separates luminance $L$ from chromatic components $a$ and $b$. Working in LAB reduced sensitivity to brightness differences and emphasized color differences:
@@ -1522,7 +1531,7 @@ This approach improved distinction between brown/black lesions and healthy green
 A multi-cluster K-Means configuration with higher cluster counts captured complex leaf patterns, including transitions between healthy and diseased areas. Increasing $k$ allowed finer segmentation granularity:
 
 \begin{equation}
-    k>3⟹ \text{more detailed region separation}.
+k>3 \implies \text{more detailed region separation}.
 \end{equation}
 
 This captured intermediate disease stages and subtle discolorations. Multi-cluster segmentation provided more detailed lesion masks that could be used for stage analysis and morphological measurements. This method supported downstream disease progression assessment.
@@ -1543,7 +1552,7 @@ Disease stage segmentation classified each pixel cluster according to its simila
 \end{equation}
 
 where each 
-$Ω$ represents empirically defined symptom regions. This stage classification separated lesions based on their expected biological development pattern.
+$\omega$ represents empirically defined symptom regions. This stage classification separated lesions based on their expected biological development pattern.
 
 \subsubsection{Stage-Wise Mask Generation}
 After determining disease stage clusters, separate binary masks were created corresponding to early, intermediate, and late symptoms. Each mask $M_s(x,y)$ was defined as
@@ -1556,7 +1565,7 @@ M_s(x,y) =
 \end{cases}
 \end{equation}
 
-where $s∈$ {early, mid, late}. Morphological operations such as opening and closing were applied to remove noise and fill small gaps, ensuring that lesion boundaries were smooth and continuous. The masks were computed independently so that disease progression could be visualized without overlap artifacts between stages. This separation of masks enabled clearer computation of lesion distributions across early, intermediate, and advanced stages. The output masks also provided strong interpretability for agronomic evaluation.
+where $s \in$ {early, mid, late}. Morphological operations such as opening and closing were applied to remove noise and fill small gaps, ensuring that lesion boundaries were smooth and continuous. The masks were computed independently so that disease progression could be visualized without overlap artifacts between stages. This separation of masks enabled clearer computation of lesion distributions across early, intermediate, and advanced stages. The output masks also provided strong interpretability for agronomic evaluation.
 
 
 
@@ -1591,7 +1600,7 @@ A composite visualization mapped all disease stages onto the enhanced leaf image
 I_{\text{vis}} \;=\; \alpha I_{\text{orig}} \;+\; (1 - \alpha) I_{\text{overlay}},
 \end{equation}
 
-where $α$ controlled transparency. Contours were extracted from each mask using
+where $\alpha$ controlled transparency. Contours were extracted from each mask using
 
 \begin{equation}
 \partial M_s \;=\; \operatorname{Contours}(M_s),
@@ -1741,7 +1750,7 @@ Output Files Saved To & \texttt{preprocessed\_features/} \\
 \end{tabularx}
 \end{table}
 
-Out of the 293 handcrafted features initially extracted from multiple descriptors, the Phase 8 preprocessing pipeline effectively reduced the dimensionality of the dataset through systematic cleaning and selection steps. Missing values were handled, and a total of 113 constant or non-informative features were removed, reducing the working feature space from 293 to 180 dimensions. Using a Random Forest–based feature importance ranking, only the top 50 most discriminative features were retained, representing a substantial reduction of approximately 83% while preserving task-relevant information. This optimization step, summarized in Table \ref{tab:phase8-feature-selection}, demonstrates the strong filtering capability of the pipeline, ensuring that only features contributing meaningfully to classification performance were forwarded into the modeling stage. Such aggressive yet effective dimensionality reduction improves generalization, reduces computational complexity, and enhances the stability of the final machine-learning classifiers.
+Out of the 293 handcrafted features initially extracted from multiple descriptors, the Phase 8 preprocessing pipeline effectively reduced the dimensionality of the dataset through systematic cleaning and selection steps. Missing values were handled, and a total of 113 constant or non-informative features were removed, reducing the working feature space from 293 to 180 dimensions. Using a Random Forest–based feature importance ranking, only the top 50 most discriminative features were retained, representing a substantial reduction of approximately 83\% while preserving task-relevant information. This optimization step, summarized in Table \ref{tab:phase8-feature-selection}, demonstrates the strong filtering capability of the pipeline, ensuring that only features contributing meaningfully to classification performance were forwarded into the modeling stage. Such aggressive yet effective dimensionality reduction improves generalization, reduces computational complexity, and enhances the stability of the final machine-learning classifiers.
 
 
 \subsection{Model Training and Performance Evaluation}
